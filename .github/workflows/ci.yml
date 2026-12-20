@@ -11,12 +11,11 @@ jobs:
     strategy:
       matrix:
         os: [macos-latest, ubuntu-latest, windows-latest]
-        # https://github.com/requests-cache/requests-cache/issues/845
-        python-version: [3.9, '3.10', '3.11', pypy-3.10] # 3.12
+        python-version: ['3.11', '3.12', '3.13', '3.14', '3.15', pypy-3.11]
         exclude:
           # https://github.com/pypy/pypy/issues/5027
           - os: windows-latest
-            python-version: pypy-3.10
+            python-version: pypy-3.11
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -26,7 +25,8 @@ jobs:
           python-version: ${{ matrix.python-version }}
           cache: pip
           cache-dependency-path: pyproject.toml
-      - if: matrix.os == 'ubuntu-latest' && matrix.python-version == 'pypy-3.10'
+      - if: matrix.os == 'ubuntu-latest' && matrix.python-version == 'pypy-3.11'
+        shell: bash
         run: |
           sudo apt update
           sudo apt install libxml2-dev libxslt-dev
